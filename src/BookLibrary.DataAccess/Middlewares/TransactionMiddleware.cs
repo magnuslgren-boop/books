@@ -16,12 +16,12 @@ public class TransactionMiddleware(RequestDelegate next)
         using var bufferedBody = new MemoryStream();
         context.Response.Body = bufferedBody;
 
-        await using var transaction = await dbContext.Database.BeginTransactionAsync(context.RequestAborted);
-
         try
         {
             await next(context);
             StampAuditFields(dbContext, businessContext.Username);
+
+            await using var transaction = await dbContext.Database.BeginTransactionAsync(context.RequestAborted);
             await dbContext.SaveChangesAsync(context.RequestAborted);
             await transaction.CommitAsync(context.RequestAborted);
 
@@ -31,7 +31,6 @@ public class TransactionMiddleware(RequestDelegate next)
         }
         catch
         {
-            await transaction.RollbackAsync(context.RequestAborted);
             context.Response.Body = originalBody;
             throw;
         }
