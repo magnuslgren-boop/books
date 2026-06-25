@@ -1,0 +1,31 @@
+<Project Sdk="MSBuild.Sdk.SqlProj/4.2.0">
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <SqlServerVersion>Sql150</SqlServerVersion>
+        <RunSqlCodeAnalysis>True</RunSqlCodeAnalysis>
+        <GenerateEntityRelationshipDiagram>False</GenerateEntityRelationshipDiagram>
+        <!-- For additional properties that can be set here, please refer to https://rr-wfm.github.io/MSBuild.Sdk.SqlProj/docs/project-configuration.html#model-properties -->
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- These packages adds additional code analysis rules -->
+        <!-- We recommend using these, but they can be removed if desired -->
+        <PackageReference Include="ErikEJ.DacFX.SqlServer.Rules" Version="4.0.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="ErikEJ.DacFX.TSQLSmellSCA" Version="4.0.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+
+    <PropertyGroup>
+        <!-- Refer to https://rr-wfm.github.io/MSBuild.Sdk.SqlProj/docs/publishing.html for supported publishing options -->
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PostDeploy Include="Post-Deployment\Script.PostDeployment.sql" />
+    </ItemGroup>
+</Project>
