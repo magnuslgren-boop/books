@@ -1,7 +1,7 @@
 using BookLibrary.Api;
 using BookLibrary.Common;
 using BookLibrary.DataAccess;
-using BookLibrary.DataAccess.Middlewares;
+using BookLibrary.Api.Middlewares;
 using BookLibrary.DataAccess.Repositories;
 using BookLibrary.Domain;
 using Microsoft.EntityFrameworkCore;

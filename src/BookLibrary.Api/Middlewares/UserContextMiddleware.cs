@@ -1,8 +1,7 @@
 using BookLibrary.Common;
 using BookLibrary.DataAccess.Repositories;
-using Microsoft.AspNetCore.Http;
 
-namespace BookLibrary.DataAccess.Middlewares;
+namespace BookLibrary.Api.Middlewares;
 
 public class UserContextMiddleware(RequestDelegate next)
 {

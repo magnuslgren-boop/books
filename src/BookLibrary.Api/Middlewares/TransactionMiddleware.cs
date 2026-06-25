@@ -1,8 +1,8 @@
 using BookLibrary.Common;
-using Microsoft.AspNetCore.Http;
+using BookLibrary.DataAccess;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookLibrary.DataAccess.Middlewares;
+namespace BookLibrary.Api.Middlewares;
 
 public class TransactionMiddleware(RequestDelegate next)
 {
