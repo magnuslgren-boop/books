@@ -1,5 +1,11 @@
 $root = $PSScriptRoot
 
+if (-not (Get-Command sqlpackage -ErrorAction SilentlyContinue)) {
+    Write-Host "==> Installerar sqlpackage..." -ForegroundColor Cyan
+    dotnet tool install -g microsoft.sqlpackage
+    if ($LASTEXITCODE -ne 0) { Write-Error "Kunde inte installera sqlpackage"; exit 1 }
+}
+
 Write-Host "==> Bygger dacpac..." -ForegroundColor Cyan
 dotnet build "$root\src\BookLibrary.Database" --nologo -v q
 if ($LASTEXITCODE -ne 0) { Write-Error "Bygg misslyckades"; exit 1 }

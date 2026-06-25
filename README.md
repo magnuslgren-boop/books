@@ -19,10 +19,9 @@ frontend/                       Next.js-app (App Router, TypeScript)
 
 - .NET 9 SDK
 - SQL Server LocalDB (`MSSQLLocalDB`-instansen, följer med Visual Studio/SQL Server Express LocalDB)
-- `sqlpackage` som dotnet-verktyg: `dotnet tool install -g microsoft.sqlpackage`
 - Node.js 20 LTS (eller senare) och npm
 
 ## Starta applikationen
-Öppna powershell och kör start.ps1
-Webben hittas på http://localhost:3000
+- Öppna powershell och kör start.ps1
+- Webben hittas på http://localhost:3000
 
