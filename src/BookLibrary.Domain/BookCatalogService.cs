@@ -3,7 +3,7 @@ using BookLibrary.Domain.Contracts;
 
 namespace BookLibrary.Domain;
 
-public class BookCatalogService(IBookRepository bookRepository)
+public class BookCatalogService(IBookRepository bookRepository) : IBookCatalogService
 {
     private const int RelatedTake = 5;
     private const int TopListTake = 10;

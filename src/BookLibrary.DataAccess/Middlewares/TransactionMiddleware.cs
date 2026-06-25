@@ -10,7 +10,7 @@ public class TransactionMiddleware(RequestDelegate next)
     // Without this, MVC writes the response (inside next()) before this middleware
     // gets a chance to save/commit, so a failed SaveChanges could not turn into a 4xx/5xx
     // for a response the client already received as 200 OK.
-    public async Task InvokeAsync(HttpContext context, LibraryDbContext dbContext, BusinessContext businessContext)
+    public async Task InvokeAsync(HttpContext context, ILibraryDbContext dbContext, IBusinessContext businessContext)
     {
         var originalBody = context.Response.Body;
         using var bufferedBody = new MemoryStream();
@@ -37,23 +37,16 @@ public class TransactionMiddleware(RequestDelegate next)
         }
     }
 
-    private static void StampAuditFields(LibraryDbContext dbContext, string username)
+    private static readonly Dictionary<EntityState, Action<IAuditableEntity, string, DateTime>> AuditStampers = new()
+    {
+        [EntityState.Added]    = (e, by, now) => { e.CreatedBy = by; e.CreatedUtc = now; },
+        [EntityState.Modified] = (e, by, now) => { e.UpdatedBy = by; e.UpdatedUtc = now; },
+    };
+
+    private static void StampAuditFields(ILibraryDbContext dbContext, string username)
     {
         var now = DateTime.UtcNow;
-
         foreach (var entry in dbContext.ChangeTracker.Entries<IAuditableEntity>())
-        {
-            switch (entry.State)
-            {
-                case EntityState.Added:
-                    entry.Entity.CreatedBy = username;
-                    entry.Entity.CreatedUtc = now;
-                    break;
-                case EntityState.Modified:
-                    entry.Entity.UpdatedBy = username;
-                    entry.Entity.UpdatedUtc = now;
-                    break;
-            }
-        }
+            AuditStampers.GetValueOrDefault(entry.State)?.Invoke(entry.Entity, username, now);
     }
 }

@@ -1,10 +1,11 @@
+using BookLibrary.Common;
 using BookLibrary.DataAccess.Entities;
 using BookLibrary.Domain.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookLibrary.DataAccess.Repositories;
 
-public class LoanRepository(LibraryDbContext dbContext) : ILoanRepository
+public class LoanRepository(ILibraryDbContext dbContext) : ILoanRepository
 {
     private const int LoanPeriodDays = 21;
 

@@ -16,14 +16,15 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryDatabase")));
+builder.Services.AddScoped<ILibraryDbContext>(sp => sp.GetRequiredService<LibraryDbContext>());
 
 builder.Services.AddScoped<BusinessContext>();
 builder.Services.AddScoped<IBusinessContext>(sp => sp.GetRequiredService<BusinessContext>());
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
-builder.Services.AddScoped<BookCatalogService>();
-builder.Services.AddScoped<LoanService>();
+builder.Services.AddScoped<IBookCatalogService, BookCatalogService>();
+builder.Services.AddScoped<ILoanService, LoanService>();
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();

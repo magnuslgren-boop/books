@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookLibrary.DataAccess.Repositories;
 
-public class BookRepository(LibraryDbContext dbContext) : IBookRepository
+public class BookRepository(ILibraryDbContext dbContext) : IBookRepository
 {
     public async Task<IReadOnlyList<BookSummaryDto>> ListAsync(CancellationToken cancellationToken) =>
         await ProjectToSummary(dbContext.Books.OrderBy(b => b.Title)).ToListAsync(cancellationToken);

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookLibrary.DataAccess.Repositories;
 
-public class UserRepository(LibraryDbContext dbContext) : IUserRepository
+public class UserRepository(ILibraryDbContext dbContext) : IUserRepository
 {
     public async Task<int> GetOrCreateByEmailAsync(string email, CancellationToken cancellationToken)
     {

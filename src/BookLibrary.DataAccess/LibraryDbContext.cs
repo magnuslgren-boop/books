@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookLibrary.DataAccess;
 
-public class LibraryDbContext : DbContext
+public class LibraryDbContext : DbContext, ILibraryDbContext
 {
     public LibraryDbContext(DbContextOptions<LibraryDbContext> options) : base(options)
     {

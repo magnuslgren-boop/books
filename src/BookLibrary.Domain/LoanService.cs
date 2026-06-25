@@ -4,7 +4,7 @@ using BookLibrary.Domain.Contracts;
 
 namespace BookLibrary.Domain;
 
-public class LoanService(ILoanRepository loanRepository, IBusinessContext businessContext)
+public class LoanService(ILoanRepository loanRepository, IBusinessContext businessContext) : ILoanService
 {
     public Task<LoanDto> BorrowAsync(Guid bookId, CancellationToken cancellationToken) =>
         loanRepository.BorrowAsync(bookId, businessContext.UserId, cancellationToken);

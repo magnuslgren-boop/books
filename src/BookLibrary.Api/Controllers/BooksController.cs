@@ -6,7 +6,7 @@ namespace BookLibrary.Api.Controllers;
 
 [ApiController]
 [Route("books")]
-public class BooksController(BookCatalogService catalogService, LoanService loanService) : ControllerBase
+public class BooksController(IBookCatalogService catalogService, ILoanService loanService) : ControllerBase
 {
     [HttpGet("list")]
     public async Task<IReadOnlyList<BookSummaryDto>> List(CancellationToken cancellationToken) =>
