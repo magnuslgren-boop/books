@@ -28,7 +28,8 @@ public class LoanRepository(ILibraryDbContext dbContext) : ILoanRepository
             StockItem = stockItem,
             UserId = userId,
             StartDate = DateTime.UtcNow,
-            ExpireDate = DateTime.UtcNow.AddDays(LoanPeriodDays)
+            ExpireDate = DateTime.UtcNow.AddDays(LoanPeriodDays),
+            CreatedBy = string.Empty
         };
         dbContext.Loans.Add(loan);
 

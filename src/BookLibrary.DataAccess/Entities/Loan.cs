@@ -15,9 +15,9 @@ public class Loan : IAuditableEntity
     public int UserId { get; set; }
     public User User { get; set; } = null!;
 
-    public string CreatedBy { get; set; } = null!;
+    public required string CreatedBy { get; set; }
     public DateTime CreatedUtc { get; set; }
     public string? UpdatedBy { get; set; }
     public DateTime? UpdatedUtc { get; set; }
-    public byte[] RowVersion { get; set; } = null!;
+    public byte[] RowVersion { get; set; } = [];
 }
