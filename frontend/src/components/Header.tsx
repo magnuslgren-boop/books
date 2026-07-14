@@ -21,6 +21,7 @@ export function Header() {
         <Link href="/books">Böcker</Link>
         <Link href="/loans">Mina lån</Link>
         <Link href="/toplist">Topplista</Link>
+        <Link href="/qr">QR-kod</Link>
       </nav>
       <button onClick={handleLogout}>Logga ut</button>
     </header>
